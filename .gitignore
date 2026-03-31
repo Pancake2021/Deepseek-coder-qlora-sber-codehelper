@@ -6,5 +6,6 @@ __pycache__/
 models/
 training/artifacts/
 training/datasets/*.jsonl
+training/logs/
 wandb/
 .secrets/
