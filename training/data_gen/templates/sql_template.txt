@@ -1,0 +1,3 @@
+Instruction: {instruction}
+Context tables: {tables}
+Output requirement: return SQL code + short notes.

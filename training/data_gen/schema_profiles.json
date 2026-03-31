@@ -1,0 +1,20 @@
+[
+  {
+    "domain": "retail",
+    "tables": ["transactions", "clients", "accounts"],
+    "primary_keys": ["client_id", "account_id"],
+    "time_columns": ["trx_dt"]
+  },
+  {
+    "domain": "risk",
+    "tables": ["loan_applications", "clients"],
+    "primary_keys": ["application_id", "client_id"],
+    "time_columns": ["application_dt"]
+  },
+  {
+    "domain": "audit",
+    "tables": ["audit_events", "clients"],
+    "primary_keys": ["event_id", "client_id"],
+    "time_columns": ["event_dt"]
+  }
+]

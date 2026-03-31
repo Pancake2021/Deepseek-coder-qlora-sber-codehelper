@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ex_001",
+    "mode": "sql",
+    "domain": "retail",
+    "instruction": "Найти клиентов с более чем 5 успешными операциями за 30 дней",
+    "code": "WITH recent_ops AS (SELECT client_id FROM transactions WHERE status = 'SUCCESS' AND trx_dt >= CURRENT_DATE - INTERVAL '30 day') SELECT client_id, COUNT(*) AS cnt FROM recent_ops GROUP BY client_id HAVING COUNT(*) > 5;"
+  },
+  {
+    "id": "ex_002",
+    "mode": "sql",
+    "domain": "risk",
+    "instruction": "Посчитать долю одобренных заявок по месяцам",
+    "code": "SELECT DATE_TRUNC('month', application_dt) AS month_dt, AVG(CASE WHEN decision = 'APPROVED' THEN 1 ELSE 0 END) AS approve_share FROM loan_applications GROUP BY DATE_TRUNC('month', application_dt);"
+  },
+  {
+    "id": "ex_003",
+    "mode": "pyspark",
+    "domain": "retail",
+    "instruction": "Сформировать витрину по транзакциям клиентов за 90 дней",
+    "code": "trx = spark.table('transactions').filter(F.col('trx_dt') >= F.date_sub(F.current_date(), 90))\\nres = trx.groupBy('client_id').agg(F.count('*').alias('trx_cnt'), F.sum('amount').alias('total_amount'))"
+  },
+  {
+    "id": "ex_004",
+    "mode": "pyspark",
+    "domain": "audit",
+    "instruction": "Выделить подозрительные события контроля",
+    "code": "events = spark.table('audit_events').filter(F.col('event_type').isin('ALERT', 'FRAUD_FLAG'))\\nresult = events.select('event_id', 'event_dt', 'entity_id')"
+  },
+  {
+    "id": "ex_005",
+    "mode": "sql",
+    "domain": "audit",
+    "instruction": "Показать инциденты с количеством событий по entity",
+    "code": "SELECT entity_id, COUNT(*) AS event_cnt FROM audit_events WHERE event_type IN ('ALERT','FRAUD_FLAG') GROUP BY entity_id;"
+  }
+]

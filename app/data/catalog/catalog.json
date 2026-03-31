@@ -1,0 +1,63 @@
+[
+  {
+    "table_name": "transactions",
+    "domain": "retail",
+    "description": "Карточные транзакции клиентов",
+    "columns": [
+      {"name": "trx_id", "type": "string", "description": "Идентификатор операции"},
+      {"name": "client_id", "type": "string", "description": "Идентификатор клиента"},
+      {"name": "trx_dt", "type": "date", "description": "Дата операции"},
+      {"name": "amount", "type": "decimal", "description": "Сумма операции"},
+      {"name": "status", "type": "string", "description": "Статус операции"}
+    ],
+    "notes": ["Для успешных операций status = SUCCESS"]
+  },
+  {
+    "table_name": "clients",
+    "domain": "retail",
+    "description": "Справочник клиентов",
+    "columns": [
+      {"name": "client_id", "type": "string", "description": "Идентификатор клиента"},
+      {"name": "segment", "type": "string", "description": "Сегмент клиента"},
+      {"name": "region", "type": "string", "description": "Регион обслуживания"},
+      {"name": "open_dt", "type": "date", "description": "Дата открытия клиента"}
+    ],
+    "notes": ["client_id уникален"]
+  },
+  {
+    "table_name": "accounts",
+    "domain": "retail",
+    "description": "Счета клиентов",
+    "columns": [
+      {"name": "account_id", "type": "string", "description": "Идентификатор счета"},
+      {"name": "client_id", "type": "string", "description": "Идентификатор клиента"},
+      {"name": "balance", "type": "decimal", "description": "Текущий баланс"},
+      {"name": "currency", "type": "string", "description": "Валюта счета"}
+    ],
+    "notes": ["Один клиент может иметь несколько счетов"]
+  },
+  {
+    "table_name": "loan_applications",
+    "domain": "risk",
+    "description": "Заявки на кредит",
+    "columns": [
+      {"name": "application_id", "type": "string", "description": "Идентификатор заявки"},
+      {"name": "client_id", "type": "string", "description": "Идентификатор клиента"},
+      {"name": "decision", "type": "string", "description": "Решение по заявке"},
+      {"name": "application_dt", "type": "date", "description": "Дата заявки"}
+    ],
+    "notes": ["decision: APPROVED/REJECTED/PENDING"]
+  },
+  {
+    "table_name": "audit_events",
+    "domain": "audit",
+    "description": "Лог событий контроля и аудита",
+    "columns": [
+      {"name": "event_id", "type": "string", "description": "Идентификатор события"},
+      {"name": "event_dt", "type": "timestamp", "description": "Время события"},
+      {"name": "event_type", "type": "string", "description": "Тип события"},
+      {"name": "entity_id", "type": "string", "description": "Сущность"}
+    ],
+    "notes": ["Для инцидентов event_type in (ALERT, FRAUD_FLAG)"]
+  }
+]

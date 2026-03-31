@@ -1,0 +1,27 @@
+version: '3.9'
+
+services:
+  app:
+    build: .
+    container_name: audit-code-assistant-app
+    env_file:
+      - .env
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./app/data:/app/app/data
+      - ./training:/app/training
+      - ./models:/models
+
+  ui:
+    build: .
+    container_name: audit-code-assistant-ui
+    env_file:
+      - .env
+    command: streamlit run ui/streamlit_app.py --server.port 8501 --server.address 0.0.0.0
+    environment:
+      - API_URL=http://app:8000
+    ports:
+      - '8501:8501'
+    depends_on:
+      - app
