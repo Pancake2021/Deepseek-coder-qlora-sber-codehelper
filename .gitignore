@@ -7,5 +7,5 @@ models/
 training/artifacts/
 training/datasets/*.jsonl
 training/logs/
-wandb/
+/wandb/
 .secrets/

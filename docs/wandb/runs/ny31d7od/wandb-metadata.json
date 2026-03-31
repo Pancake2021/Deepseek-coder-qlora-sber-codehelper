@@ -1,0 +1,51 @@
+{
+  "os": "macOS-26.3.1-arm64-arm-64bit",
+  "python": "CPython 3.11.15",
+  "startedAt": "2026-03-31T11:54:19.642677Z",
+  "args": [
+    "--model-path",
+    "training/artifacts/adapter_wandb_demo",
+    "--base-model",
+    "hf-internal-testing/tiny-random-gpt2",
+    "--test-file",
+    "training/datasets/test_tiny.jsonl",
+    "--out-dir",
+    "training/artifacts/eval_wandb_demo",
+    "--max-new-tokens",
+    "64",
+    "--use-wandb",
+    "--wandb-run-name",
+    "wandb-demo-eval"
+  ],
+  "program": "/Users/glebpankeev/Documents/Qlora_Dcoder/training/eval.py",
+  "codePath": "training/eval.py",
+  "git": {
+    "remote": "https://github.com/Pancake2021/Deepseek-coder-qlora-sber-codehelper.git",
+    "commit": "00a9b47514afd1d00691d64288f238af0b167b00"
+  },
+  "email": "pankeevgleb2003@icloud.com",
+  "root": "/Users/glebpankeev/Documents/Qlora_Dcoder",
+  "host": "MacBook-Pro-Gleb-3.local",
+  "executable": "/Users/glebpankeev/miniforge3/envs/audit-qlora/bin/python",
+  "codePathLocal": "training/eval.py",
+  "cpu_count": 8,
+  "cpu_count_logical": 8,
+  "disk": {
+    "/": {
+      "total": "245107195904",
+      "used": "215068819456"
+    },
+    "/System/Volumes/Data": {
+      "total": "245107195904",
+      "used": "215068819456"
+    }
+  },
+  "memory": {
+    "total": "8589934592"
+  },
+  "cpu": {
+    "count": 8,
+    "countLogical": 8
+  },
+  "apple": {}
+}
