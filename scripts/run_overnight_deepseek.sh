@@ -18,6 +18,10 @@ fi
 export USE_WANDB="${USE_WANDB:-true}"
 export WANDB_PROJECT="${WANDB_PROJECT:-audit-code-assistant}"
 export WANDB_RUN_NAME="${WANDB_RUN_NAME:-deepseek-overnight-$(date +%Y%m%d_%H%M)}"
+export USE_MLFLOW="${USE_MLFLOW:-false}"
+export MLFLOW_TRACKING_URI="${MLFLOW_TRACKING_URI:-}"
+export MLFLOW_EXPERIMENT_NAME="${MLFLOW_EXPERIMENT_NAME:-audit-code-assistant}"
+export MLFLOW_RUN_NAME="${MLFLOW_RUN_NAME:-deepseek-overnight-$(date +%Y%m%d_%H%M)}"
 
 # 1) synthetic dataset: total=320 -> train=256/val=32/test=32
 /Users/glebpankeev/miniforge3/bin/conda run -n "$ENV_NAME" python training/data_gen/generate_synthetic.py \

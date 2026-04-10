@@ -38,6 +38,10 @@ def main() -> None:
     parser.add_argument('--wandb-project', default=os.getenv('WANDB_PROJECT', 'audit-code-assistant'))
     parser.add_argument('--wandb-entity', default=os.getenv('WANDB_ENTITY', ''))
     parser.add_argument('--wandb-run-name', default=os.getenv('WANDB_RUN_NAME', ''))
+    parser.add_argument('--use-mlflow', action='store_true', default=os.getenv('USE_MLFLOW', 'false').lower() == 'true')
+    parser.add_argument('--mlflow-tracking-uri', default=os.getenv('MLFLOW_TRACKING_URI', ''))
+    parser.add_argument('--mlflow-experiment-name', default=os.getenv('MLFLOW_EXPERIMENT_NAME', 'audit-code-assistant'))
+    parser.add_argument('--mlflow-run-name', default=os.getenv('MLFLOW_RUN_NAME', ''))
     args = parser.parse_args()
 
     import torch
@@ -140,6 +144,27 @@ def main() -> None:
         run.finish()
     elif args.use_wandb:
         print('WANDB_API_KEY is not set. Eval metrics saved locally only.')
+
+    if args.use_mlflow:
+        import mlflow
+
+        if args.mlflow_tracking_uri:
+            mlflow.set_tracking_uri(args.mlflow_tracking_uri)
+        mlflow.set_experiment(args.mlflow_experiment_name)
+        run_name = args.mlflow_run_name or f"eval-{Path(args.out_dir).name}"
+        with mlflow.start_run(run_name=run_name):
+            mlflow.log_params(
+                {
+                    'model_path': args.model_path,
+                    'base_model': args.base_model,
+                    'test_file': args.test_file,
+                    'max_new_tokens': args.max_new_tokens,
+                    'device': device,
+                }
+            )
+            mlflow.log_metrics(metrics)
+            mlflow.log_artifact(str(out_dir / 'metrics.json'))
+            mlflow.log_artifact(str(out_dir / 'samples.md'))
 
     print(f'Eval artifacts saved to {out_dir}')
 

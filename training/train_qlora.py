@@ -51,6 +51,10 @@ def main() -> None:
     parser.add_argument('--wandb-entity', default=os.getenv('WANDB_ENTITY', ''))
     parser.add_argument('--wandb-run-name', default=os.getenv('WANDB_RUN_NAME', ''))
     parser.add_argument('--wandb-tags', default=os.getenv('WANDB_TAGS', 'qlora,synthetic'))
+    parser.add_argument('--use-mlflow', action='store_true', default=os.getenv('USE_MLFLOW', 'false').lower() == 'true')
+    parser.add_argument('--mlflow-tracking-uri', default=os.getenv('MLFLOW_TRACKING_URI', ''))
+    parser.add_argument('--mlflow-experiment-name', default=os.getenv('MLFLOW_EXPERIMENT_NAME', 'audit-code-assistant'))
+    parser.add_argument('--mlflow-run-name', default=os.getenv('MLFLOW_RUN_NAME', ''))
     args = parser.parse_args()
 
     import torch
@@ -128,11 +132,11 @@ def main() -> None:
     train_ds = Dataset.from_list(train_samples).map(tokenize_fn, batched=True, remove_columns=['text'])
     val_ds = Dataset.from_list(val_samples).map(tokenize_fn, batched=True, remove_columns=['text'])
 
-    report_to = 'none'
+    report_to: list[str] = []
     run_name = None
     if args.use_wandb:
         if os.getenv('WANDB_API_KEY'):
-            report_to = 'wandb'
+            report_to.append('wandb')
             run_name = args.wandb_run_name or f"train-{Path(args.output_dir).name}"
             if args.wandb_project:
                 os.environ['WANDB_PROJECT'] = args.wandb_project
@@ -141,6 +145,15 @@ def main() -> None:
             os.environ.setdefault('WANDB_TAGS', args.wandb_tags)
         else:
             print('WANDB_API_KEY is not set. Continue without wandb logging.')
+    if args.use_mlflow:
+        report_to.append('mlflow')
+        if args.mlflow_tracking_uri:
+            os.environ['MLFLOW_TRACKING_URI'] = args.mlflow_tracking_uri
+        if args.mlflow_experiment_name:
+            os.environ['MLFLOW_EXPERIMENT_NAME'] = args.mlflow_experiment_name
+        if not run_name:
+            run_name = args.mlflow_run_name or f"train-{Path(args.output_dir).name}"
+        os.environ['MLFLOW_RUN_NAME'] = run_name
 
     training_args = TrainingArguments(
         output_dir=args.output_dir,
@@ -156,7 +169,7 @@ def main() -> None:
         save_total_limit=2,
         bf16=False,
         fp16=device == 'cuda',
-        report_to=report_to,
+        report_to=report_to or 'none',
         run_name=run_name,
     )
 

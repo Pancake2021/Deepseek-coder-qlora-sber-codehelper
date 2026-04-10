@@ -9,3 +9,4 @@ training/datasets/*.jsonl
 training/logs/
 /wandb/
 .secrets/
+/mlruns/
